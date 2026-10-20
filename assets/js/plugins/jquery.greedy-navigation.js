@@ -15,48 +15,64 @@ var breaks = [];
 
 function updateNav() {
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  var isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
-    }
-
-    // The visible list is not overflowing
+  if (isMobile) {
+    // On small screens, put every link in the menu so the masthead stays calm.
+    $vlinks.children().get().reverse().forEach(function (item) {
+      $(item).prependTo($hlinks);
+    });
+    breaks = [];
+    $btn.removeClass("hidden");
+    $btn.attr("count", $hlinks.children().length);
   } else {
+    // Restore all links in their original order before desktop fitting.
+    $hlinks.children().appendTo($vlinks);
+    breaks = [];
 
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
-        $hlinks.children().first().insertBefore($vlinks_persist_tail);
-      } else {
-        $hlinks.children().first().appendTo($vlinks);
+    var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+
+    // The visible list is overflowing the nav
+    if ($vlinks.width() > availableSpace) {
+
+      while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
+        // Record the width of the list
+        breaks.push($vlinks.width());
+
+        // Move item to the hidden list
+        $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
+
+        availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
+
+        // Show the dropdown btn
+        $btn.removeClass("hidden");
       }
-      breaks.pop();
-    }
 
-    // Hide the dropdown btn if hidden list is empty
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
+      // The visible list is not overflowing
+    } else {
+
+      // There is space for another item in the nav
+      while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
+        // Move the item to the visible list
+        if ($vlinks_persist_tail.children().length > 0) {
+          $hlinks.children().first().insertBefore($vlinks_persist_tail);
+        } else {
+          $hlinks.children().first().appendTo($vlinks);
+        }
+        breaks.pop();
+      }
+
+      // Hide the dropdown btn if hidden list is empty
+      if (breaks.length < 1) {
+        $btn.addClass('hidden');
+        $btn.removeClass('close');
+        $hlinks.addClass('hidden');
+      }
     }
   }
 
   // Keep counter updated
-  $btn.attr("count", breaks.length);
+  $btn.attr("count", isMobile ? $hlinks.children().length : breaks.length);
 
   // update masthead height and the body/sidebar top padding
   var mastheadHeight = $('.masthead').height();
@@ -81,6 +97,7 @@ screen.orientation.addEventListener("change", function () {
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
   $(this).toggleClass('close');
+  window.requestAnimationFrame(updateNav);
 });
 
 updateNav();

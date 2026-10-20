@@ -109,3 +109,55 @@
   border-bottom: 1px solid #13294B;
   /* No need to repeat pointer-events and cursor here */
 }
+
+@media (max-width: 767px) {
+  .masthead__menu {
+    position: relative;
+    justify-content: center;
+  }
+
+  .masthead__brand {
+    position: absolute;
+    left: 50%;
+    max-width: calc(100% - 4.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .masthead__menu .greedy-nav {
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  .masthead__menu .greedy-nav .visible-links {
+    display: none;
+  }
+
+  .masthead__menu .greedy-nav button {
+    left: 0;
+    right: auto;
+    background: transparent;
+  }
+
+  .masthead__menu .greedy-nav .hidden-links:not(.hidden) {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin: 3rem 0 0;
+    padding: 0.25rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--global-border-color);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .masthead__menu .greedy-nav .hidden-links li {
+    text-align: center;
+  }
+
+  .masthead__menu .greedy-nav .hidden-links a {
+    padding: 0.7rem 1rem;
+  }
+}
