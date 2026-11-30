@@ -46,6 +46,6 @@ I have taught as an instructor of record and teaching assistant at the Universit
 
 ## Course Syllabi
 
-* [PS 201: US Racial and Ethnic Politics](/files/ps201-syllabus.pdf) (revised syllabus for a course previously taught)
-* [PS 385: Politics of the European Union](/files/ps385-syllabus.pdf) (revised syllabus for a course previously taught)
+* [PS 201: US Racial and Ethnic Politics](/files/ps201-syllabus.pdf) (revised syllabus from Spring 2025)
+* [PS 385: Politics of the European Union](/files/ps385-syllabus.pdf) (revised syllabus from Summer 2024)
 * [Migration, Citizenship, and Nationalism](/files/syllabus-mcn.pdf) (sample syllabus for a proposed course)
