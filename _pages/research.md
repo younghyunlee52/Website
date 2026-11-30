@@ -22,7 +22,7 @@ My research examines how immigrants and minorities come to belong politically in
   </li>
   <li>
     <div class="research-publication-entry">
-      <p class="research-publication-entry__citation">Seyoung Jung, <strong>Younghyun Lee</strong>, and Cara Wong. 2025. <a href="https://doi.org/10.1017/psrm.2025.10053" target="_blank" rel="noopener noreferrer">What Can Dual Citizens Teach Us about Political Engagement?</a> <em>Political Science Research and Methods</em>, 1–23.</p>
+      <p class="research-publication-entry__citation">Seyoung Jung, <strong>Younghyun Lee</strong>, and Cara Wong. 2026. <a href="https://doi.org/10.1017/psrm.2025.10053" target="_blank" rel="noopener noreferrer">What Can Dual Citizens Teach Us about Political Engagement?</a> <em>Political Science Research and Methods</em> 14(4): 1499–1521.</p>
     </div>
   </li>
   <li>
