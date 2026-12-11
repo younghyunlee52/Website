@@ -41,7 +41,7 @@ redirect_from:
     My work has been published in <em>Political Science Research and Methods</em> and the <em>Journal of Ethnic and Migration Studies</em>.</p>
 
     <p>I was a doctoral visiting fellow at the <a class="homepage-accent-link" href="https://www.irimmigration.org/younghyun-lee/">Immigration
-    Research Initiative (IRI)</a> in Fall 2024 and at the <a class="homepage-accent-link" href="https://www.mzes.uni-mannheim.de/d7/en">Mannheim 
+    Research Initiative (IRI)</a> in Fall 2024 and at the <a class="homepage-accent-link" href="https://www.mzes.uni-mannheim.de/en/">Mannheim 
     Centre for European Social Research (MZES)</a> in May 2025. I hold an M.A. in Political Science and a B.A. in French Literature
     and International Studies, both from <a href="https://www.korea.edu/sites/en/index.do">Korea University</a>.</p>
   </div>
